@@ -43,8 +43,27 @@ def git_upstream(destination):
         return False
 
 
+def _leave_directory(target_dir):
+    """Ensure the current working directory is outside target_dir before deleting it.
+    """
+    resolved_target = target_dir.resolve()
+    try:
+        cwd_inside_target = Path.cwd().resolve().is_relative_to(resolved_target)
+    except OSError:
+        cwd_inside_target = True
+
+    if cwd_inside_target:
+        orig_cwd_env = os.environ.get('ORIG_CWD')
+        orig_cwd = Path(orig_cwd_env).resolve() if orig_cwd_env else None
+        if orig_cwd and orig_cwd.exists() and not orig_cwd.is_relative_to(resolved_target):
+            os.chdir(orig_cwd)
+        else:
+            os.chdir(resolved_target.parent)
+
+
 def git_clone_fork(fork, branch, force=False):
     if force:
+        _leave_directory(cli.args.home)
         rmtree(cli.args.home)
 
     git_url = '/'.join((cli.args.baseurl, fork))
