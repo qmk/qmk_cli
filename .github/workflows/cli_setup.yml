@@ -52,8 +52,9 @@ jobs:
     - name: (MSYS2) Setup and install dependencies
       uses: msys2/setup-msys2@v2
       with:
+        msystem: UCRT64
         update: true
-        install: git mingw-w64-x86_64-toolchain mingw-w64-x86_64-python-pip mingw-w64-x86_64-python-build mingw-w64-x86_64-python-pillow mingw-w64-x86_64-rust mingw-w64-x86_64-python-halo mingw-w64-x86_64-python-nh3 mingw-w64-x86_64-python-rpds-py
+        install: git mingw-w64-ucrt-x86_64-toolchain mingw-w64-ucrt-x86_64-python-pip mingw-w64-ucrt-x86_64-python-build mingw-w64-ucrt-x86_64-python-pillow mingw-w64-ucrt-x86_64-rust mingw-w64-ucrt-x86_64-python-halo mingw-w64-ucrt-x86_64-python-nh3 mingw-w64-ucrt-x86_64-python-rpds-py
 
     # Upgrade pip due to msys packaging + pypa/build/pull/736 issues
     - name: (MSYS2) Install Python dependencies
